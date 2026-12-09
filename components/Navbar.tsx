@@ -14,7 +14,15 @@ const navItems = [
   { name: "Admissions", href: "/admissions" },
   { name: "Contact", href: "/contact" },
   { name: "Student Portal", href: "/student-portal" },
+  { name: "Staff Access", href: "/admin/login", section: "/admin" },
 ];
+
+// A link is highlighted on its own page and, if it has a section, anywhere inside it.
+function isActive(pathname: string, item: { href: string; section?: string }) {
+  if (pathname === item.href) return true;
+  const prefix = item.section ?? item.href;
+  return prefix !== "/" && pathname.startsWith(prefix);
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -50,9 +58,7 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => {
-            const active =
-              pathname === item.href ||
-              (item.href !== "/" && pathname.startsWith(item.href));
+            const active = isActive(pathname, item);
 
             return (
               <Link
@@ -84,9 +90,7 @@ export default function Navbar() {
         <nav className="border-t border-[#B28A45]/40 bg-[#571C2B] px-6 py-4 lg:hidden">
           <div className="flex flex-col gap-4">
             {navItems.map((item) => {
-              const active =
-                pathname === item.href ||
-                (item.href !== "/" && pathname.startsWith(item.href));
+              const active = isActive(pathname, item);
 
               return (
                 <Link
