@@ -1,0 +1,13 @@
+{
+  "name": "job-application-form",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Job application form with a Vercel serverless API",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
